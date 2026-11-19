@@ -150,6 +150,16 @@ if [[ -n "$CMUX_SHELL_INTEGRATION_DIR" && -f "$CMUX_SHELL_INTEGRATION_DIR/cmux-z
 setopt clobber
 '"${functions[_cmux_fix_path]}"
     fi
+    # Same noclobber problem in the per-surface history hook, which appends with
+    # a plain `>>`: under noclobber zsh refuses `>>` on a file that does not
+    # exist yet, so the history file is never created and every prompt prints
+    # "no such file or directory: .../terminal-history/surface-*.history".
+    # localoptions, not `emulate -L zsh`, so the function's own
+    # `[[ -o hist_ignore_space ]]` check still reads the real user option.
+    if (( $+functions[_cmux_terminal_history_precmd] )); then
+      functions[_cmux_terminal_history_precmd]='setopt localoptions clobber
+'"${functions[_cmux_terminal_history_precmd]}"
+    fi
   }
 fi
 
@@ -169,3 +179,5 @@ if [[ "$TERM" == "xterm-ghostty" || -n "$GHOSTTY_RESOURCES_DIR" ]]; then
   add-zsh-hook chpwd _emit_osc7_cwd
   _emit_osc7_cwd
 fi
+# Added by Kiro CLI
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;; esac
