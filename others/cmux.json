@@ -48,6 +48,16 @@
           "option": false,
           "shift": false
         }
+      },
+      "focusDown": {
+        "first": {
+          "command": true,
+          "control": false,
+          "key": "↓",
+          "keyCode": 125,
+          "option": false,
+          "shift": false
+        }
       }
     }
   }
