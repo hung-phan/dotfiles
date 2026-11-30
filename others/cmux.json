@@ -1,0 +1,54 @@
+{
+  "$schema" : "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
+  "schemaVersion" : 1,
+  "app": {
+    "accentColor": "cmux"
+  },
+  "sleepyMode": {
+    "mascot": "cmux",
+    "theme": "cmux"
+  },
+  "shortcuts": {
+    "bindings": {
+      "focusLeft": {
+        "first": {
+          "command": true,
+          "control": false,
+          "key": "←",
+          "keyCode": 123,
+          "option": false,
+          "shift": false
+        }
+      },
+      "focusRight": {
+        "first": {
+          "command": true,
+          "control": false,
+          "key": "→",
+          "keyCode": 124,
+          "option": false,
+          "shift": false
+        }
+      },
+      "focusUp": {
+        "first": {
+          "command": true,
+          "control": false,
+          "key": "↑",
+          "keyCode": 126,
+          "option": false,
+          "shift": false
+        }
+      },
+      "fileExplorerOpenSelectionFinderAlias": {
+        "first": {
+          "command": false,
+          "control": false,
+          "key": "",
+          "option": false,
+          "shift": false
+        }
+      }
+    }
+  }
+}
