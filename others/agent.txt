@@ -19,6 +19,7 @@ codex plugin marketplace add google/elephant-goldfish-model && \
 codex plugin add egm@egm
 
 npx skills add tt-a1i/archify -g
+npx skills add leonardomso/rust-skills
 npx skills add coreyhaines31/marketingskills -g --skill content-strategy
 npx skills add coreyhaines31/marketingskills -g --skill copywriting
 npx skills add danyuchn/asd-ste100-skill
