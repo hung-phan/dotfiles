@@ -29,3 +29,5 @@ npx impeccable install
 brew install rtk
 rtk init -g
 rtk init -g --codex
+
+npm i -g backlog.md
